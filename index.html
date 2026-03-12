@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Das Kollektive Nein | Stell dir vor, es ist Krieg und keiner geht hin</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --orange: #ff5100;
+      --orange-light: #ff7b39;
+      --bg: #121212;
+      --surface: #1a1a1a;
+      --border: #333;
+      --text: #e5e5e5;
+      --muted: #a3a3a3;
+      --dim: #737373;
+      --dimmer: #525252;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+    }
+    ::selection { background: var(--orange); color: #fff; }
+
+    /* ── Scrolling Banner ── */
+    .ticker-wrap { background: var(--orange); overflow: hidden; padding: 8px 0; }
+    .ticker-inner {
+      display: inline-block;
+      white-space: nowrap;
+      font-weight: 900;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      color: #000;
+      animation: ticker 28s linear infinite;
+    }
+    @keyframes ticker {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── Layout ── */
+    .container { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
+    header { padding: 5rem 0 3rem; }
+
+    /* ── Typography ── */
+    .hero-title {
+      font-size: clamp(4rem, 12vw, 8rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+      color: var(--orange);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.6s ease forwards;
+    }
+    .hero-sub {
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      font-weight: 300;
+      color: var(--muted);
+      max-width: 42rem;
+      line-height: 1.4;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.3s ease forwards;
+    }
+    .hero-sub strong { color: var(--orange); font-weight: 500; }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Disclaimer Banner ── */
+    .disclaimer {
+      margin-top: 2rem;
+      padding: 1rem 1.25rem;
+      border: 1px solid rgba(255,81,0,0.3);
+      background: rgba(255,81,0,0.05);
+      color: var(--muted);
+      font-size: 0.875rem;
+      max-width: 42rem;
+      opacity: 0;
+      animation: fadeUp 0.6s 0.6s ease forwards;
+    }
+    .disclaimer strong { color: var(--orange); }
+    .link { color: var(--orange); text-decoration: underline; cursor: pointer; background: none; border: none; font: inherit; }
+    .link:hover { color: var(--orange-light); }
+
+    /* ── Sections ── */
+    .section { padding: 5rem 0; border-top: 1px solid var(--border); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    @media (max-width: 768px) {
+      .grid-2 { grid-template-columns: 1fr; gap: 2rem; }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* ── Manifesto ── */
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+    .section-title .ico { color: var(--orange); font-size: 1.5rem; }
+    .prose { font-size: 1.1rem; line-height: 1.8; color: #d4d4d4; }
+    .prose p + p { margin-top: 1.5rem; }
+    .prose .quote {
+      border-left: 4px solid var(--orange);
+      padding: 0.5rem 1.5rem;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    /* ── Sign Card ── */
+    .sign-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .sign-card .big-icon { font-size: 4rem; margin-bottom: 1.5rem; }
+    .sign-card h3 { font-size: 1.8rem; font-weight: 700; margin-bottom: 1rem; }
+    .sign-card p { color: var(--muted); margin-bottom: 2rem; }
+    .btn-primary {
+      display: block;
+      width: 100%;
+      background: var(--orange);
+      color: #000;
+      font-weight: 900;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      border: none;
+      padding: 1.25rem 2rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      letter-spacing: 0.02em;
+    }
+    .btn-primary:hover { background: var(--orange-light); transform: scale(1.02); }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-signed {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      width: 100%;
+      background: var(--border);
+      color: var(--orange);
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      padding: 1.25rem 2rem;
+    }
+    .counter {
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--dim);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .sign-note { margin-top: 0.75rem; font-size: 0.75rem; color: var(--dimmer); }
+
+    /* ── PLZ Search ── */
+    .search-inputs { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .field { flex: 1; min-width: 130px; }
+    .field label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--dim);
+      margin-bottom: 0.5rem;
+    }
+    .field input, .field select {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid var(--border);
+      color: var(--text);
+      font-size: 1.2rem;
+      padding: 0.75rem 0;
+      outline: none;
+      transition: border-color 0.2s;
+      font-family: inherit;
+    }
+    .field input:focus, .field select:focus { border-color: var(--orange); }
+    .field select option { background: #1a1a1a; }
+    .btn-search {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--orange);
+      color: #000;
+      font-weight: 900;
+      font-size: 1rem;
+      text-transform: uppercase;
+      border: none;
+      padding: 1rem 2rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 1.5rem;
+    }
+    .btn-search:hover { background: var(--orange-light); }
+    .btn-search:disabled { opacity: 0.5; cursor: not-allowed; }
+    .search-result {
+      margin-top: 2rem;
+      padding: 2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      animation: fadeUp 0.4s ease;
+    }
+    .search-result .num { font-size: 3rem; font-weight: 900; color: var(--orange); }
+    .search-result .label { font-size: 0.75rem; text-transform: uppercase; color: var(--dim); letter-spacing: 0.1em; margin-bottom: 0.25rem; }
+    .search-result .desc { color: var(--muted); margin-top: 0.5rem; }
+    .search-result .total-num { font-size: 1.5rem; font-weight: 700; color: var(--dim); }
+    .err { color: #f87171; font-size: 0.875rem; margin-top: 0.5rem; }
+
+    /* ── Philosophy Cards ── */
+    .phil-card {
+      padding: 2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: transform 0.25s;
+    }
+    .phil-card:hover { transform: translateY(-8px); }
+    .phil-icon { font-size: 1.5rem; margin-bottom: 1rem; color: var(--orange); }
+    .phil-card h4 { font-size: 1.1rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.75rem; }
+    .phil-card p { color: var(--muted); line-height: 1.7; font-size: 0.95rem; }
+
+    /* ── Footer ── */
+    footer {
+      background: #000;
+      border-top: 1px solid var(--border);
+      padding: 5rem 0;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+    .footer-logo { font-size: 2rem; font-weight: 900; color: var(--orange); margin-bottom: 1rem; }
+    .footer-desc { color: var(--dim); max-width: 22rem; font-size: 0.9rem; line-height: 1.6; }
+    .footer-link { margin-top: 1rem; font-size: 0.85rem; color: var(--dimmer); text-decoration: underline; cursor: pointer; background: none; border: none; font-family: inherit; }
+    .footer-link:hover { color: var(--dim); }
+    .footer-copy { text-align: right; color: var(--dimmer); font-size: 0.8rem; line-height: 1.8; }
+
+    /* ── Modals ── */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(0,0,0,0.9);
+      backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      transition: opacity 0.25s;
+      pointer-events: none;
+    }
+    .modal-bg.open { opacity: 1; pointer-events: all; }
+    .modal {
+      position: relative;
+      background: var(--surface);
+      border: 2px solid var(--orange);
+      padding: 2.5rem;
+      max-width: 32rem;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      transform: scale(0.9) translateY(20px);
+      transition: transform 0.25s;
+    }
+    .modal-bg.open .modal { transform: scale(1) translateY(0); }
+    .modal.agb-modal { border-color: var(--border); max-width: 40rem; }
+    .modal-close {
+      position: absolute; top: 1rem; right: 1rem;
+      background: none; border: none; color: var(--dim);
+      font-size: 1.2rem; cursor: pointer; line-height: 1;
+    }
+    .modal-close:hover { color: var(--text); }
+    .modal h2 {
+      font-size: 1.6rem; font-weight: 900;
+      text-transform: uppercase; margin-bottom: 0.5rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .modal h2 .ico { color: var(--orange); }
+    .modal .sub { color: var(--dim); font-size: 0.85rem; margin-bottom: 1.5rem; }
+
+    /* ── Form ── */
+    .form-field { margin-bottom: 1.5rem; }
+    .form-field label {
+      display: block; font-size: 0.7rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--dim); margin-bottom: 0.5rem;
+    }
+    .form-field input {
+      width: 100%; background: transparent;
+      border: none; border-bottom: 2px solid var(--border);
+      color: var(--text); font-size: 1.2rem;
+      padding: 0.75rem 0; outline: none; transition: border-color 0.2s;
+      font-family: inherit;
+    }
+    .form-field input:focus { border-color: var(--orange); }
+    .form-hint { font-size: 0.75rem; color: var(--dimmer); margin-top: 0.35rem; }
+
+    /* ── Checkbox AGB ── */
+    .agb-box {
+      background: #111; border: 1px solid var(--border);
+      padding: 1rem; margin-bottom: 1.5rem;
+    }
+    .agb-label {
+      display: flex; align-items: flex-start; gap: 0.75rem; cursor: pointer;
+    }
+    .checkbox {
+      flex-shrink: 0; width: 1.2rem; height: 1.2rem;
+      border: 2px solid #555; margin-top: 0.15rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .checkbox.checked { background: var(--orange); border-color: var(--orange); }
+    .checkbox.checked::after { content: '✓'; font-size: 0.75rem; color: #000; font-weight: 900; }
+    .agb-text { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+
+    .btn-row { display: flex; gap: 1rem; }
+    .btn-cancel {
+      flex: 1; padding: 1rem;
+      border: 1px solid var(--border); background: none;
+      color: var(--text); font-weight: 700; text-transform: uppercase;
+      cursor: pointer; font-family: inherit; transition: background 0.2s;
+    }
+    .btn-cancel:hover { background: rgba(255,255,255,0.05); }
+    .btn-submit {
+      flex: 1; padding: 1rem;
+      background: var(--orange); color: #000;
+      font-weight: 900; text-transform: uppercase;
+      border: none; cursor: pointer; font-family: inherit;
+      transition: background 0.2s; font-size: 1rem;
+    }
+    .btn-submit:hover { background: var(--orange-light); }
+    .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* ── AGB Content ── */
+    .agb-content h2 { color: var(--orange); border-color: var(--border); }
+    .agb-section { margin-bottom: 1.5rem; }
+    .agb-section h3 {
+      font-size: 0.875rem; font-weight: 700;
+      text-transform: uppercase; color: var(--text);
+      margin-bottom: 0.5rem; letter-spacing: 0.05em;
+    }
+    .agb-section p, .agb-section ul { font-size: 0.875rem; color: var(--muted); line-height: 1.7; }
+    .agb-section ul { padding-left: 1.25rem; }
+    .agb-section ul li { margin-bottom: 0.25rem; }
+    .agb-section strong { color: var(--text); }
+    .btn-close-agb {
+      width: 100%; margin-top: 2rem; padding: 1rem;
+      background: var(--orange); color: #000;
+      font-weight: 900; text-transform: uppercase;
+      border: none; cursor: pointer; font-family: inherit;
+      transition: background 0.2s; font-size: 1rem;
+    }
+    .btn-close-agb:hover { background: var(--orange-light); }
+  </style>
+</head>
+<body>
+
+  <!-- Scrolling Banner -->
+  <div class="ticker-wrap">
+    <div class="ticker-inner">
+      Die Entscheidung für das Leben ist eine Entscheidung gegen die Waffe. +++ Das Recht auf Abwesenheit ist unantastbar. +++ Verteidigung darf keine Ausrede für Zerstörung sein. +++ Das Kollektive Nein beginnt jetzt. +++&nbsp;&nbsp;&nbsp;
+      Die Entscheidung für das Leben ist eine Entscheidung gegen die Waffe. +++ Das Recht auf Abwesenheit ist unantastbar. +++ Verteidigung darf keine Ausrede für Zerstörung sein. +++ Das Kollektive Nein beginnt jetzt. +++&nbsp;&nbsp;&nbsp;
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <h1 class="hero-title">Das<br>Kollektive<br>Nein.</h1>
+      <p class="hero-sub">
+        Stell dir vor, es ist Krieg und keiner geht hin.<br>
+        <strong>Der Wille des Nicht</strong> ist die stärkste Kraft der Menschlichkeit.
+      </p>
+      <div class="disclaimer" style="opacity:0;animation:fadeUp 0.6s 0.6s ease forwards">
+        <strong>Hinweis:</strong> Diese Plattform dient ausschließlich der Veranschaulichung der Anzahl von Menschen, die keine militärische Gewalt wollen. Die Signierung begründet keinerlei rechtliche, politische oder sonstige Verpflichtungen.
+        <button class="link" onclick="openAgb()">Vollständige Nutzungsbedingungen lesen</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Manifest + Sign -->
+    <section class="section">
+      <div class="container">
+        <div class="grid-2">
+          <div>
+            <h2 class="section-title"><span class="ico">📜</span> Das Manifest</h2>
+            <div class="prose">
+              <p>Wir lehnen die Logik ab, dass Verteidigung nur durch die Bereitschaft zur Vernichtung möglich ist. Jede Form von militärischem „Schutz" setzt die Existenz des Angriffs voraus und nährt ihn.</p>
+              <p class="quote">„Der Mensch will die Entscheidung über Leben nicht treffen. Er wählt das Leben. Und doch wird er gezwungen zu töten."</p>
+              <p>Unsere Entscheidung ist unabhängig von den Entscheidungen jeder Regierung. Ein Staat mag Grenzen ziehen, aber unser Gewissen zieht die Grenze bei der Zerstörung des Lebens.</p>
+              <p>Die Gemeinschaft will das Töten nicht. Wir erklären hiermit: Wir müssen es nicht. Wir entziehen uns dem Zugriff. Die Abwesenheit ist unser stärkster Widerstand.</p>
+            </div>
+          </div>
+          <div class="sign-card">
+            <div class="big-icon">🛡️</div>
+            <h3>Ein Akt der Freiheit</h3>
+            <p>Sich zu verweigern ist kein Rückzug, sondern der ultimative Vorstoß für eine Gesellschaft, die Leben über Territorien stellt.</p>
+            <div id="sign-area">
+              <button class="btn-primary" onclick="openSignModal()">Das Nein unterzeichnen</button>
+            </div>
+            <div class="counter" id="counter-wrap">
+              <span>👥</span>
+              <span id="counter-text">Lade Zähler…</span>
+            </div>
+            <p class="sign-note">Nur zur Veranschaulichung. Keine Verpflichtungen. <button class="link" style="font-size:inherit" onclick="openAgb()">AGB</button></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLZ Search -->
+    <section class="section">
+      <div class="container">
+        <div style="max-width:40rem">
+          <h2 class="section-title"><span class="ico">📍</span> In meiner Region</h2>
+          <p style="color:var(--muted);margin-bottom:2rem;font-size:1.05rem">
+            Finde heraus, wie viele Menschen in deinem Umkreis ebenfalls „Nein" gesagt haben.
+          </p>
+          <form onsubmit="doSearch(event)">
+            <div class="search-inputs">
+              <div class="field">
+                <label>Postleitzahl</label>
+                <input type="text" id="search-plz" placeholder="z. B. 10115" maxlength="5" inputmode="numeric">
+              </div>
+              <div class="field">
+                <label>Umkreis</label>
+                <select id="search-radius">
+                  <option value="10">10 km</option>
+                  <option value="25">25 km</option>
+                  <option value="50" selected>50 km</option>
+                  <option value="100">100 km</option>
+                  <option value="200">200 km</option>
+                </select>
+              </div>
+            </div>
+            <p class="err" id="search-err"></p>
+            <button type="submit" class="btn-search" id="search-btn">
+              🔍 <span id="search-btn-text">Suchen</span>
+            </button>
+          </form>
+          <div id="search-result" style="display:none" class="search-result">
+            <div>
+              <p class="label">Ergebnis für PLZ <span id="res-plz"></span></p>
+              <p class="num" id="res-nearby">0</p>
+              <p class="desc">Personen im Umkreis von <strong id="res-radius"></strong> haben unterzeichnet.</p>
+            </div>
+            <div style="text-align:right">
+              <p style="font-size:0.75rem;color:var(--dim)">Gesamt</p>
+              <p class="total-num" id="res-total">0</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Philosophy -->
+    <section class="section">
+      <div class="container">
+        <div class="grid-3">
+          <div class="phil-card">
+            <div class="phil-icon">✋</div>
+            <h4>Nicht-Handeln</h4>
+            <p>Wir leisten keinen Widerstand mit Gewalt, sondern durch Abwesenheit. Wo keine Soldaten sind, kann kein Krieg geführt werden.</p>
+          </div>
+          <div class="phil-card">
+            <div class="phil-icon">🛡️</div>
+            <h4>Souveränität</h4>
+            <p>Mein Gewissen unterliegt keinem Befehl. Die Pflicht zum Leben überwiegt jede Gehorsamspflicht gegenüber dem Staat.</p>
+          </div>
+          <div class="phil-card">
+            <div class="phil-icon">💡</div>
+            <h4>Aufklärung</h4>
+            <p>Wir entlarven das Narrativ der „notwendigen Verteidigung" als einen endlosen Kreislauf der gegenseitigen Bedrohung.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-logo">DAS KOLLEKTIVE NEIN.</div>
+          <p class="footer-desc">Eine unabhängige Plattform zur Veranschaulichung des kollektiven Friedenswillens. Keine rechtlichen Verpflichtungen, keine Datenweitergabe.</p>
+          <button class="footer-link" onclick="openAgb()">Nutzungsbedingungen & Datenschutz</button>
+        </div>
+        <div class="footer-copy">
+          © <span id="year"></span> Initiative für den Willen des Nicht.<br>
+          Alle Menschen sind frei in ihrer Entscheidung.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sign Modal -->
+  <div class="modal-bg" id="sign-modal-bg" onclick="closeSignModal(event)">
+    <div class="modal">
+      <button class="modal-close" onclick="closeSignModalDirect()">✕</button>
+      <h2><span class="ico">✏️</span> Unterzeichnen</h2>
+      <p class="sub">Diese Signierung ist rein symbolisch und begründet keinerlei Verpflichtungen.</p>
+      <form onsubmit="submitSign(event)">
+        <div class="form-field">
+          <label>Name / Pseudonym *</label>
+          <input type="text" id="sign-name" required placeholder="Dein Zeichen…" autocomplete="off">
+        </div>
+        <div class="form-field">
+          <label>Postleitzahl <span style="font-weight:400;text-transform:none">(optional)</span></label>
+          <input type="text" id="sign-plz" placeholder="z. B. 10115" maxlength="5" inputmode="numeric">
+          <p class="form-hint">Ermöglicht die Umkreissuche. Freiwillig.</p>
+        </div>
+        <div class="agb-box">
+          <label class="agb-label" onclick="toggleAgbCheck()">
+            <div class="checkbox" id="agb-checkbox"></div>
+            <span class="agb-text">
+              Ich habe die
+              <button type="button" class="link" onclick="openAgbFromModal(event)">Nutzungsbedingungen</button>
+              gelesen und verstanden. Ich bestätige, dass diese Signierung rein symbolischer Natur ist und keinerlei rechtliche oder sonstige Verpflichtungen begründet.
+            </span>
+          </label>
+        </div>
+        <p class="err" id="sign-err"></p>
+        <div class="btn-row">
+          <button type="button" class="btn-cancel" onclick="closeSignModalDirect()">Abbrechen</button>
+          <button type="submit" class="btn-submit" id="sign-submit-btn" disabled>Jetzt Signieren</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- AGB Modal -->
+  <div class="modal-bg" id="agb-modal-bg" onclick="closeAgbModal(event)">
+    <div class="modal agb-modal agb-content">
+      <button class="modal-close" onclick="closeAgbModalDirect()">✕</button>
+      <h2>Nutzungsbedingungen & Datenschutz</h2>
+      <div style="height:1.5rem"></div>
+
+      <div class="agb-section">
+        <h3>§ 1 Zweck und Charakter dieser Plattform</h3>
+        <p>Diese Plattform dient ausschließlich der <strong>Veranschaulichung</strong> der Anzahl von Menschen, die militärischer Gewalt und kriegerischen Konflikten ablehnend gegenüberstehen. Sie ist ein zivilgesellschaftliches Meinungsbild ohne politischen, rechtlichen oder organisatorischen Auftrag.</p>
+      </div>
+      <div class="agb-section">
+        <h3>§ 2 Keine Verpflichtungen</h3>
+        <p>Die Unterzeichnung begründet <strong>keinerlei rechtliche, politische, finanzielle oder sonstige Verpflichtungen</strong>. Es handelt sich um eine rein symbolische Geste der persönlichen Haltung. Die Signierung stellt insbesondere keine Mitgliedschaft, keinen Vertrag und keine Petition im rechtlichen Sinne dar.</p>
+      </div>
+      <div class="agb-section">
+        <h3>§ 3 Verifikation & Duplikatschutz</h3>
+        <p>Um Mehrfach-Signierungen zu verhindern, verwenden wir einen <strong>technischen Browser-Fingerabdruck</strong>. Dieser wird aus öffentlich zugänglichen, technischen Browser-Eigenschaften als anonymer Hash-Wert berechnet. Es werden keine E-Mail-Adressen oder Telefonnummern erhoben. Der Hash erlaubt keinen Rückschluss auf die Identität einer Person.</p>
+      </div>
+      <div class="agb-section">
+        <h3>§ 4 Erhobene Daten</h3>
+        <ul>
+          <li><strong>Name/Pseudonym:</strong> Frei wählbar; wird nicht öffentlich angezeigt.</li>
+          <li><strong>Postleitzahl:</strong> Optional; dient nur der regionalen Auswertung.</li>
+          <li><strong>Browser-Fingerabdruck (Hash):</strong> Anonym; kein Rückschluss auf Identität möglich.</li>
+          <li><strong>Zeitstempel:</strong> Datum und Uhrzeit der Signierung.</li>
+        </ul>
+        <p style="margin-top:0.5rem">Es werden keine IP-Adressen dauerhaft gespeichert. Es findet keine Weitergabe der Daten an Dritte statt.</p>
+      </div>
+      <div class="agb-section">
+        <h3>§ 5 Nutzung der Daten</h3>
+        <p>Die Daten werden ausschließlich verwendet, um den Gesamtzähler zu berechnen, die PLZ-Umkreissuche zu ermöglichen und Mehrfach-Signierungen zu verhindern. Eine kommerzielle Nutzung, Profilbildung oder Weitergabe findet nicht statt.</p>
+      </div>
+      <div class="agb-section">
+        <h3>§ 6 Haftungsausschluss</h3>
+        <p>Betreiber dieser Plattform übernehmen keine Haftung für die politische Interpretation oder Verwendung der dargestellten Zahlen durch Dritte. Die Plattform ist kein Aufruf zu strafbaren Handlungen.</p>
+      </div>
+      <div class="agb-section">
+        <h3>§ 7 Freiwilligkeit</h3>
+        <p>Die Nutzung dieser Plattform und jede Signierung sind vollständig freiwillig. Es entstehen durch Nicht-Teilnahme keinerlei Nachteile.</p>
+      </div>
+
+      <button class="btn-close-agb" onclick="closeAgbModalDirect()">Verstanden & Schließen</button>
+    </div>
+  </div>
+
+  <script>
+    // ── Year ──
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ── State ──
+    let hasSigned = localStorage.getItem('das_nein_signed') === '1';
+    let agbChecked = false;
+
+    // ── API Base ── (same directory as index.html on IONOS)
+    const API = 'api';
+
+    // ── Load count ──
+    fetch(`${API}/count.php`)
+      .then(r => r.json())
+      .then(d => {
+        document.getElementById('counter-text').textContent =
+          Number(d.count).toLocaleString('de-DE') + ' Menschen haben bereits unterzeichnet';
+      })
+      .catch(() => {
+        document.getElementById('counter-text').textContent = 'Zähler nicht verfügbar';
+      });
+
+    // ── Mark signed if already done ──
+    if (hasSigned) markSigned();
+
+    function markSigned() {
+      hasSigned = true;
+      const area = document.getElementById('sign-area');
+      area.innerHTML = '<div class="btn-signed">✅ Unterzeichnet</div>';
+    }
+
+    // ── Browser Fingerprint ──
+    async function getFingerprint() {
+      const parts = [
+        navigator.userAgent,
+        navigator.language,
+        screen.width + 'x' + screen.height,
+        String(screen.colorDepth),
+        String(new Date().getTimezoneOffset()),
+        String(navigator.hardwareConcurrency || ''),
+        String(navigator.deviceMemory || ''),
+        navigator.platform || '',
+      ];
+      try {
+        const c = document.createElement('canvas');
+        const ctx = c.getContext('2d');
+        ctx.textBaseline = 'top';
+        ctx.font = '14px Arial';
+        ctx.fillStyle = '#ff5100';
+        ctx.fillText('Das Kollektive Nein', 2, 2);
+        parts.push(c.toDataURL());
+      } catch(e) {}
+      const raw = parts.join('|||');
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+    }
+
+    // ── Sign Modal ──
+    function openSignModal() {
+      if (hasSigned) return;
+      document.getElementById('sign-err').textContent = '';
+      document.getElementById('sign-name').value = '';
+      document.getElementById('sign-plz').value = '';
+      agbChecked = false;
+      updateCheckbox();
+      document.getElementById('sign-modal-bg').classList.add('open');
+      setTimeout(() => document.getElementById('sign-name').focus(), 300);
+    }
+    function closeSignModal(e) {
+      if (e.target === document.getElementById('sign-modal-bg')) closeSignModalDirect();
+    }
+    function closeSignModalDirect() {
+      document.getElementById('sign-modal-bg').classList.remove('open');
+    }
+
+    function toggleAgbCheck() {
+      agbChecked = !agbChecked;
+      updateCheckbox();
+    }
+    function updateCheckbox() {
+      const cb = document.getElementById('agb-checkbox');
+      cb.classList.toggle('checked', agbChecked);
+      document.getElementById('sign-submit-btn').disabled = !agbChecked;
+    }
+
+    async function submitSign(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('sign-err');
+      errEl.textContent = '';
+      if (!agbChecked) { errEl.textContent = 'Bitte akzeptiere zuerst die Nutzungsbedingungen.'; return; }
+
+      const name = document.getElementById('sign-name').value.trim();
+      const plz  = document.getElementById('sign-plz').value.trim();
+      if (!name) return;
+
+      const btn = document.getElementById('sign-submit-btn');
+      btn.disabled = true;
+      btn.textContent = 'Wird gespeichert…';
+
+      try {
+        const fp = await getFingerprint();
+        const res = await fetch(`${API}/sign.php`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, plz: plz || undefined, fingerprint: fp }),
+        });
+        const data = await res.json();
+
+        if (res.status === 409) {
+          localStorage.setItem('das_nein_signed', '1');
+          markSigned();
+          closeSignModalDirect();
+          return;
+        }
+        if (!res.ok) {
+          errEl.textContent = data.error || 'Ein Fehler ist aufgetreten.';
+          btn.disabled = !agbChecked;
+          btn.textContent = 'Jetzt Signieren';
+          return;
+        }
+        document.getElementById('counter-text').textContent =
+          Number(data.count).toLocaleString('de-DE') + ' Menschen haben bereits unterzeichnet';
+        localStorage.setItem('das_nein_signed', '1');
+        markSigned();
+        closeSignModalDirect();
+      } catch(err) {
+        errEl.textContent = 'Verbindungsfehler. Bitte versuche es erneut.';
+        btn.disabled = !agbChecked;
+        btn.textContent = 'Jetzt Signieren';
+      }
+    }
+
+    // ── PLZ Search ──
+    async function doSearch(e) {
+      e.preventDefault();
+      const plz    = document.getElementById('search-plz').value.trim();
+      const radius = document.getElementById('search-radius').value;
+      const errEl  = document.getElementById('search-err');
+      errEl.textContent = '';
+      document.getElementById('search-result').style.display = 'none';
+
+      if (!/^\d{5}$/.test(plz)) {
+        errEl.textContent = 'Bitte eine gültige 5-stellige Postleitzahl eingeben.';
+        return;
+      }
+
+      const btn = document.getElementById('search-btn');
+      const btnText = document.getElementById('search-btn-text');
+      btn.disabled = true;
+      btnText.textContent = 'Suche läuft…';
+
+      try {
+        const res  = await fetch(`${API}/search.php?plz=${plz}&radius=${radius}`);
+        const data = await res.json();
+        if (!res.ok) { errEl.textContent = data.error || 'PLZ nicht gefunden.'; return; }
+
+        document.getElementById('res-plz').textContent    = data.plz;
+        document.getElementById('res-nearby').textContent = Number(data.nearby).toLocaleString('de-DE');
+        document.getElementById('res-radius').textContent = data.radiusKm + ' km';
+        document.getElementById('res-total').textContent  = Number(data.total).toLocaleString('de-DE');
+        document.getElementById('search-result').style.display = 'flex';
+      } catch(err) {
+        errEl.textContent = 'Verbindungsfehler.';
+      } finally {
+        btn.disabled = false;
+        btnText.textContent = 'Suchen';
+      }
+    }
+
+    // ── AGB Modal ──
+    let returnToSign = false;
+    function openAgb() {
+      returnToSign = false;
+      document.getElementById('agb-modal-bg').classList.add('open');
+    }
+    function openAgbFromModal(e) {
+      e.stopPropagation();
+      returnToSign = true;
+      document.getElementById('agb-modal-bg').classList.add('open');
+    }
+    function closeAgbModal(e) {
+      if (e.target === document.getElementById('agb-modal-bg')) closeAgbModalDirect();
+    }
+    function closeAgbModalDirect() {
+      document.getElementById('agb-modal-bg').classList.remove('open');
+    }
+
+    // ── Keyboard close ──
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeSignModalDirect();
+        closeAgbModalDirect();
+      }
+    });
+  </script>
+</body>
+</html>
